@@ -400,8 +400,8 @@ def ph_chart(ax, f, *, H_lim, P_lim=(0.1, 20), isotherms=(), isotherms_minor=(),
         ax.plot([Hc], [Pc / 1e6], "o", color="k", ms=2.6, zorder=6)
 
     log_pressure_grid(ax, H_grid, H_minors)
-    ax.set_xlabel(r"enthalpy  $\hat H$  (kJ/kg)")
-    ax.set_ylabel(r"pressure  $P$  (MPa)")
+    ax.set_xlabel(r"Enthalpy, $\hat H$ (kJ/kg)")
+    ax.set_ylabel(r"Pressure, $P$ (MPa)")
     if title:
         ax.set_title(title, fontsize=9)
     return ax

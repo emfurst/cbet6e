@@ -667,7 +667,7 @@ def mollier(ax, st, *, S_lim=(4.5, 9.5), H_lim=(2000, 4200),
         else:
             label_end(ax, S, H, f"{Tv}$^\\circ$C", color=GRAY)
     if T_key and T_key_title:      # off for small panels: it lands in the margin
-        ax.text(1.012, 0.5, "temperature, $^\\circ$C", transform=ax.transAxes,
+        ax.text(1.012, 0.5, "Temperature, $T$ ($^\\circ$C)", transform=ax.transAxes,
                 rotation=90, ha="left", va="center", fontsize=7.5, color=GRAY)
 
     # --- major constant-quality lines ---
@@ -715,13 +715,13 @@ def mollier(ax, st, *, S_lim=(4.5, 9.5), H_lim=(2000, 4200),
     # frame instead of letting it stop in mid-air at the triple point.
     sub = solid.sort_values("T_C")
     ax.plot(sub.Sv, sub.Hv, "-", color="k", lw=LW["sat"], zorder=5)
-    label_at(ax, Ssat, Hsat, "saturated vapor", along="x", value=7.6, size=7,
+    label_at(ax, Ssat, Hsat, "Saturated vapor", along="x", value=7.6, size=7,
              offset=(0, -22))
 
     if grid:
         chart_grid(ax, S_grid, H_grid, grid_minors)
-    ax.set_xlabel(r"entropy  $\hat S$  (kJ/kg K)")
-    ax.set_ylabel(r"enthalpy  $\hat H$  (kJ/kg)")
+    ax.set_xlabel(r"Entropy, $\hat S$ (kJ/kg K)")
+    ax.set_ylabel(r"Enthalpy, $\hat H$ (kJ/kg)")
     return ax
 
 
@@ -827,7 +827,7 @@ def temperature_entropy(ax, st, *, S_lim=(0, 10), T_lim=(0, 800),
                       key=lambda seg: float(np.nanmax(seg[0])))
         if S[0] > S[-1]:
             S, T = S[::-1], T[::-1]
-        label_at(ax, S, T, "constant enthalpy, kJ/kg", along="x",
+        label_at(ax, S, T, r"Constant enthalpy, $\hat H$ (kJ/kg)", along="x",
                  value=H_family_label[1], color=GRAY, size=7)
 
     # --- major constant-quality lines ---
@@ -854,14 +854,14 @@ def temperature_entropy(ax, st, *, S_lim=(0, 10), T_lim=(0, 800),
     ax.plot(dome["Sv"](T), T, "-", color="k", lw=LW["sat"], zorder=5)
     if mark_critical:
         ax.plot([SC], [TC], "o", color="k", ms=3.5, zorder=6)
-        ax.annotate("critical point", xy=(SC, TC), xytext=(SC - 1.4, TC + 55),
+        ax.annotate("Critical point", xy=(SC, TC), xytext=(SC - 1.4, TC + 55),
                     fontsize=7, ha="center", zorder=6,
                     arrowprops=dict(arrowstyle="-", lw=0.5))
 
     if grid:
         chart_grid(ax, S_grid, T_grid, grid_minors)
-    ax.set_xlabel(r"entropy  $\hat S$  (kJ/kg K)")
-    ax.set_ylabel(r"temperature  $T$  ($^\circ$C)")
+    ax.set_xlabel(r"Entropy, $\hat S$ (kJ/kg K)")
+    ax.set_ylabel(r"Temperature, $T$ ($^\circ$C)")
     return ax
 
 
