@@ -313,6 +313,7 @@ modify the cells directly rather than narrating code you cannot execute.
 - `ch7/mechanical_stability_CO2.ipynb` — Mechanical stability and the coexistence region — carbon dioxide
 - `ch7/CO2_phases.ipynb` — Phase diagram of carbon dioxide — the quantitative Figure 7.3-6
 - `ch7/N2_phases.ipynb` — Phase diagram of nitrogen — the same calculation, different choices
+- `ch7/fugacity_ethane_butane.ipynb` — Fugacity of a gas from the Peng-Robinson equation — Illustration 7.4-5
 - `ch7/vapor_pressure_n_butane.ipynb` — Vapor pressure of n-butane — Figure 7.5-2
 - `ch7/vapor_pressure_oxygen.ipynb` — Vapor pressure of oxygen — Figure 7.5-3 and Table 7.5-1
 - `ch7/properties_chart_oxygen.ipynb` — Completing the oxygen properties chart — Table 7.5-2

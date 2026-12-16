@@ -157,6 +157,7 @@ EOS — the self-contained version shows the method, the twin shows the reuse.
 | `mechanical_stability_CO2.ipynb` | Mechanical stability and the coexistence region, for carbon dioxide |
 | `CO2_phases.ipynb` | The pressure–temperature phase diagram of CO₂ |
 | `N2_phases.ipynb` | The pressure–temperature phase diagram of nitrogen |
+| `fugacity_ethane_butane.ipynb` | Illustration 7.4-5: fugacity of ethane and *n*-butane from the Peng–Robinson equation |
 | `vapor_pressure_water.ipynb` | Illustration 7.5-3: vapor pressure of water from the Peng–Robinson equation |
 | `vapor_pressure_n_butane.ipynb` | Figure 7.5-2: the vapor pressure of *n*-butane |
 | `vapor_pressure_oxygen.ipynb` | Figure 7.5-3 and Table 7.5-1: the vapor pressure of oxygen |
