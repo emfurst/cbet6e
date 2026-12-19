@@ -714,12 +714,13 @@ class AminoAcid:
         """
         return 0.5 * (self.pK1 + self.pK2)
 
-    def at_temperature(self, T_C, dH1=0.0, dH2=-44770.0, T1_C=25.0):
+    def at_temperature(self, T_C, dH1=0.0, dH2=44770.0, T1_C=25.0):
         """A new `AminoAcid` with both pKs shifted to `T_C` by the van 't Hoff
         relation, Sec. 13.6's last page.
 
         The defaults are its glycine example: the ammonium group's heat of ionization
-        is about -44.77 kJ/mol and the carboxylic group's is approximately zero.
+        is about +44.77 kJ/mol and the carboxylic group's is approximately zero. (The 5e
+        printed -44.77; losing a proton from an ammonium group is endothermic.)
         """
         return AminoAcid(pK_at_temperature(self.pK1, dH1, T1_C, T_C),
                          pK_at_temperature(self.pK2, dH2, T1_C, T_C),
@@ -1058,9 +1059,9 @@ def pK_at_temperature(pK_1, dH_rxn, T1_C=25.0, T2_C=37.0, R=GAS_CONSTANT):
 
     with the temperatures in kelvin. `dH_rxn` is in J/mol.
 
-    For glycine's ammonium group (dH = -44.77 kJ/mol, pK = 9.60 at 25 C) this gives
-    9.90 at 37 C and 8.88 at 0 C, as the section prints. An exothermic ionization has
-    a pK that **rises** with temperature.
+    For glycine's ammonium group (dH = +44.77 kJ/mol, pK = 9.60 at 25 C) this gives
+    9.30 at 37 C and 10.32 at 0 C, as the 6e prints. An endothermic ionization has
+    a pK that **falls** as the temperature rises.
     """
     T1, T2 = float(T1_C) + 273.15, np.asarray(T2_C, dtype=float) + 273.15
     return pK_1 + dH_rxn / (np.log(10.0) * R) * (1.0 / T2 - 1.0 / T1)

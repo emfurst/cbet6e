@@ -69,9 +69,13 @@ def _apply(unit, v):
 
 
 def _composition_axis(ax, species, phase_note=""):
-    """Label the abscissa the way the chapter does -- by species, not by 'x'."""
+    """Label the abscissa the way the chapter does -- by species, not by 'x' alone.
+
+    House style for every axis is "Quantity, symbol (unit)". On an envelope the abscissa
+    carries both x and y, so it takes no symbol; an x-y diagram names each of them.
+    """
     ax.set_xlim(0.0, 1.0)
-    ax.set_xlabel(f"mole fraction {species}{phase_note}")
+    ax.set_xlabel(f"Mole fraction {species}{phase_note}")
 
 
 # ---------------------------------------------------------------------------
@@ -194,7 +198,7 @@ def _envelope(ax, x1, y1, v, *, unit, species, ylabel, liquid_side,
     spans 0.98 to 1.02 bar -- there is no room for a region label and no way to tell
     the curves apart, and the 5e itself dashes the vapor line there.
 
-    `curve_labels=("liquid", "vapor")` names the two LINES instead of the two regions,
+    `curve_labels=("Liquid", "Vapor")` names the two LINES instead of the two regions,
     which is the answer whenever `regions=False` was forced by the shape. It writes
     each name beside its own curve at the abscissa where the two are furthest apart,
     offset away from the other line, so nothing lands in the thin band or on top of
@@ -299,7 +303,7 @@ def pxy_chart(ax, x1, y1, P, *, species="species 1", unit=BAR, regions=True,
     ordinate's *display* units (bar by default, not Pa).
     """
     return _envelope(ax, x1, y1, P, unit=unit, species=species,
-                     ylabel=f"pressure ({unit[0]})", liquid_side="upper",
+                     ylabel=f"Pressure, $P$ ({unit[0]})", liquid_side="upper",
                      regions=regions, region_labels=region_labels,
                      region_pos=region_pos, region_size=region_size,
                      data=data, grid=grid, lw=lw, dew_style=dew_style,
@@ -321,7 +325,7 @@ def txy_chart(ax, x1, y1, T, *, species="species 1", unit=KELVIN, regions=True,
     (so degrees Celsius when `unit=CELSIUS`).
     """
     return _envelope(ax, x1, y1, T, unit=unit, species=species,
-                     ylabel=f"temperature ({unit[0]})", liquid_side="lower",
+                     ylabel=f"Temperature, $T$ ({unit[0]})", liquid_side="lower",
                      regions=regions, region_labels=region_labels,
                      region_pos=region_pos, region_size=region_size,
                      data=data, grid=grid, lw=lw, dew_style=dew_style,
@@ -333,7 +337,8 @@ def txy_chart(ax, x1, y1, T, *, species="species 1", unit=KELVIN, regions=True,
 # the x-y diagram
 # ---------------------------------------------------------------------------
 def xy_chart(ax, x1, y1, *, species="species 1", diagonal=True, data=None,
-             grid=None, lw=None, label_diagonal=True, diagonal_label_at=0.62):
+             grid=None, lw=None, label_diagonal=True, diagonal_label_at=0.62,
+             label_size=None):
     """An x-y diagram, with the x = y diagonal the chapter always draws beside it.
 
     The diagonal is not decoration. Section 10.1 says the gap between the equilibrium
@@ -346,6 +351,9 @@ def xy_chart(ax, x1, y1, *, species="species 1", diagonal=True, data=None,
     whose equilibrium line bows above the diagonal all the way across. It has to move
     on an AZEOTROPIC system, where the curve touches the diagonal and the label lands
     on the crossing: pass the composition of an open stretch instead.
+
+    `label_size` sets both axis labels, for a long species name in a small panel: the
+    ordinate label must not be longer than the frame it names.
     """
     lw = LW["sat"] if lw is None else lw
     if diagonal:
@@ -358,8 +366,11 @@ def xy_chart(ax, x1, y1, *, species="species 1", diagonal=True, data=None,
     if data is not None:
         d = np.asarray(data, dtype=float)
         ax.plot(d[0], d[1], "o", mfc="none", color="k", ms=3.5, lw=0)
-    _composition_axis(ax, species, " in liquid")
-    ax.set_ylabel(f"mole fraction {species} in vapor")
+    _composition_axis(ax, species, " in liquid, $x$")
+    ax.set_ylabel(f"Mole fraction {species} in vapor, $y$")
+    if label_size is not None:
+        ax.xaxis.label.set_size(label_size)
+        ax.yaxis.label.set_size(label_size)
     ax.set_ylim(0.0, 1.0)
     ax.set_aspect("equal", adjustable="box")
     if grid:
@@ -415,7 +426,7 @@ def tie_lines(ax, x1, y1, v, values, *, unit=BAR, color="k", lw=0.6):
     return ax
 
 
-def mark_azeotrope(ax, x_az, v_az, *, unit=BAR, text="azeotrope", size=6.5,
+def mark_azeotrope(ax, x_az, v_az, *, unit=BAR, text="Azeotrope", size=6.5,
                    offset=(0.03, 0.0)):
     """Mark an azeotrope on an envelope or x-y diagram.
 
