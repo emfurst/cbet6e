@@ -8,7 +8,7 @@ are built from the book's own **Appendix A.III**, digitized to CSV in `code/data
 the saturation table is the dome, the superheat table gives the isobars, and the
 compressed-liquid table gives the liquid branches. That is why steam gets its own
 module rather than a `ChartFluid` -- for water the book *tabulates* the properties,
-and a cubic would be a step backwards from data the reader already has.
+and a cubic would be a step backward from data the reader already has.
 
 The CSVs are the appendix as the 6e prints it, five corrected cells included, so
 nothing here has to patch the data before it draws with it. How those five were

@@ -91,7 +91,7 @@ class BlendChartFluid:
         self.envelope(P_start=0.5 * P_floor)
         self.two_phase_grid(P_floor, n_rows, n_beta)
         # Set the datum last: everything above was computed with H0 = S0 = 0, and the
-        # grid is shifted afterwards so that the two agree.
+        # grid is shifted afterward so that the two agree.
         Td, Hd, Sd = datum
         P = self.P_bubble(Td)
         h, s, _ = self.feed(Td, P, "liquid")
@@ -237,7 +237,7 @@ class BlendChartFluid:
             # Do NOT shorten the step near the critical point. At ln K = 0 the trivial
             # solution K = 1 satisfies the equations at every (T, P), the Jacobian is
             # singular, and a short step lands in it. Step OVER it, and locate it
-            # afterwards by interpolation.
+            # afterward by interpolation.
             ds = min(1.3 * ds, 0.1)
             if z_phase == "vapor" and np.exp(X[n + 1]) < P_start:
                 break

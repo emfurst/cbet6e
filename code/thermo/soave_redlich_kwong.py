@@ -23,8 +23,7 @@ solved Problem 6.37 -- Illustration 6.4-1 repeated with this equation -- inside 
 Mathcad worksheet, and the worksheet prints its result for oxygen at 173.15 K and
 1 bar: Z = 0.9952, V = 0.014327 m^3/mol, H = -3602.73 J/mol, S = -15.62 J/(mol K),
 b = 2.207e-5 m^3/mol. This class reproduces all five to every printed digit when
-fed that worksheet's own ideal-gas Cp and its R = 8.31451. The check is in
-`solution-manual/notebooks/ch06/6.48.ipynb`.
+fed that worksheet's own ideal-gas Cp and its R = 8.31451.
 
 SI units throughout: T in K, P in Pa, V in m^3/mol, energies in J/mol, entropy in
 J/(mol K).

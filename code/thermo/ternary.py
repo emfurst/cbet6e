@@ -17,9 +17,8 @@ still not the right choice here:
     2032 still gets an environment that resolves. A triangle is about a hundred lines
     of geometry, which does not justify a dependency.
   - The house rules for printed art are specific and this module has to obey them:
-    **pure black ink**, no tints ([[black-not-gray]]); **Computer Modern**, set by
-    `charts.use_book_style` ([[figure-typography-cm]]); and **nothing below 7 pt**
-    ([[no-figure-text-below-7pt]]). Bending a third-party projection to all three is
+    **pure black ink**, no tints; **Computer Modern**, set by
+    `charts.use_book_style`; and **nothing below 7 pt**. Bending a third-party projection to all three is
     more work than owning the geometry.
   - Figure 11.2-7 is not a data plot at all. It is the schematic that teaches a
     reader **how to read** a triangular diagram, so it needs annotation that no
@@ -156,27 +155,23 @@ def ternary_axes(ax, *, top, left, right, ticks=0.2, minors=2, grid=True,
     because a triangular diagram is read by interpolating between rulings exactly as
     chart paper is -- but in **pure black hairlines, not gray**.
 
-    **An earlier version of this docstring claimed a triangular grid was "the one
-    place tint is allowed." It is not, and `tools/check_print_art.py` said so**: it
-    rejected the first Figure 11.2-8 on `0.7 G` and `0.87 G` in the content stream.
-    That gate carries an allowlist of author-granted gray waivers and this was not on
-    it. [[black-not-gray]] is the rule -- separate lines by **weight, dash and
-    geometry, never by tint** -- and it is satisfied here the way the rule says: the
-    grid is 0.20 pt black where the binodal is 1.1 pt black, a factor of five in
-    weight. Pass `gray_grid=True` for a screen figure that will never be staged.
+    The rule for printed art is to separate lines by **weight, dash and geometry,
+    never by tint**: the grid is 0.20 pt black where the binodal is 1.1 pt black, a
+    factor of five in weight. Pass `gray_grid=True` for a figure meant only for the
+    screen.
 
     Nothing else in the book stages gray art, and `charts.GRID_MAJOR`/`GRID_MINOR`
     are unused by any staged figure -- this module was about to be the first, which is
     why the gate is here.
 
     **Label sizes are floored at 7 pt.** A long species name on a 3.3 in figure is
-    the failure recorded in [[no-figure-text-below-7pt]]: the fix is a SHORTER NAME,
+    a common failure: the fix is a SHORTER NAME,
     not smaller type. "Methyl isobutyl ketone" does not fit; "MIK" does, and the
     caption carries the expansion -- which is exactly what the 5e's Fig. 11.2-8 does.
     """
     if min(label_size, tick_size) < 7:
         raise ValueError("nothing in a printed figure goes below 7 pt; shorten the "
-                         "label instead [[no-figure-text-below-7pt]]")
+                         "label instead")
     if gray_grid:
         from .charts import GRID_MAJOR, GRID_MINOR
     else:
@@ -315,7 +310,7 @@ def point(ax, comp, label=None, *, size=7, offset=(0.018, 0.018), marker="o",
     ax.plot([xy[0]], [xy[1]], marker=marker, ms=ms, **kw)
     if label:
         if size < 7:
-            raise ValueError("nothing below 7 pt [[no-figure-text-below-7pt]]")
+            raise ValueError("nothing below 7 pt; shorten the label instead")
         ax.text(xy[0] + offset[0], xy[1] + offset[1], label, size=size, color="k",
                 ha="left", va="bottom")
     return xy
@@ -324,7 +319,7 @@ def point(ax, comp, label=None, *, size=7, offset=(0.018, 0.018), marker="o",
 def text(ax, comp, s, *, size=7, **kw):
     """Free text placed at a composition rather than at an (x, y)."""
     if size < 7:
-        raise ValueError("nothing below 7 pt [[no-figure-text-below-7pt]]")
+        raise ValueError("nothing below 7 pt; shorten the label instead")
     xy = to_xy(comp).ravel()
     kw.setdefault("ha", "center")
     kw.setdefault("va", "center")
@@ -374,7 +369,7 @@ def read_construction(ax, comp, *, symbol="x", names=None, size=7, lw=0.9,
                                         shrinkA=0, shrinkB=0, mutation_scale=7))
         lbl = rf"${symbol}_{{\mathrm{{{names[i]}}}}} = {c[i]:g}$"
         if size < 7:
-            raise ValueError("nothing below 7 pt [[no-figure-text-below-7pt]]")
+            raise ValueError("nothing below 7 pt; shorten the label instead")
         # placed on the same outward normal as that edge's tick numbers, but
         # further out, so the value clears the scale it is being read against
         normal = (np.array([_H, 0.5]), np.array([-_H, 0.5]),
@@ -446,9 +441,8 @@ def _renderer(fig):
 def check_labels(ax, *, tol=0.0, verbose=True):
     """Fail if any two text labels on `ax` overlap. Call it before saving.
 
-    **This is the ch6/ch11 lesson made reusable.** `tools/check_print_art.py`
-    gates staged art on color and font family; it cannot see that two labels are
-    sitting on top of each other, and a triangular diagram has three scales, three
+    A check on color and font family cannot see that two labels are sitting on
+    top of each other, and a triangular diagram has three scales, three
     corner names, three edge symbols and whatever the figure itself adds -- all
     crowded around the same small perimeter. The first render of Fig. 11.2-7 put
     `x_C = 0.25` straight through the `0.2` tick and `100W` through the corner name,
@@ -481,6 +475,5 @@ def check_labels(ax, *, tol=0.0, verbose=True):
             for a, b, dx, dy in bad:
                 print(f"  label overlap: {a!r} and {b!r}  ({dx} x {dy} px)")
         raise AssertionError(f"{len(bad)} overlapping label pair(s) on this axes; "
-                             "shorten a label, do not shrink the type "
-                             "[[no-figure-text-below-7pt]]")
+                             "shorten a label, do not shrink the type")
     return bad

@@ -87,14 +87,6 @@ an **overbar** is reserved for a partial molar property ($\bar{G}_i$, introduced
 Ch. 8). This matches the book. Per-chapter notation files for an AI coding assistant are
 published on the companion website.
 
-## Prose style in the code
-
-Everything a reader sees — markdown cells, docstrings, comments, and the text a cell
-prints — is plain prose with **no emoji**. Triage markers must not cross into a
-notebook or a module: a notebook is read on the
-companion site and on GitHub, and its stored output is part of what a student reads. Where
-a warning needs weight, say so in words (`NOT`, `must`, bold) rather than with a glyph.
-
 ## Layout
 
 ### Chapter notebooks

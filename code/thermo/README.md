@@ -17,7 +17,7 @@ from thermo import PengRobinson, VanDerWaals, UNIFAC
 ```
 
 The package holds the *method*; the per-chapter notebooks are the *applications* that call
-it. That split, and everything still to be built, is [`ROADMAP.md`](ROADMAP.md).
+it.
 
 > **The complete, always-current module reference is generated from this source at
 > [cbethermo.org/thermo](https://cbethermo.org/thermo)** — every public class and function in all
@@ -60,7 +60,7 @@ it. That split, and everything still to be built, is [`ROADMAP.md`](ROADMAP.md).
 Modules without a link have no prose section here yet; they are documented in full on the
 generated page. **Not in the package:** electrochemistry — Chapter 14's cell potentials are
 worked in `code/ch14/electrochemical_cell_potentials_example.ipynb` rather than as a module.
-`ionization` covers **Secs. 13.5–13.6**; Sec. 13.7 is not yet modeled. See the roadmap.
+`ionization` covers **Secs. 13.5–13.6**; Sec. 13.7 is not yet modeled.
 
 ## Peng–Robinson (pure fluids)
 
@@ -181,9 +181,7 @@ the flash mass balance closes with single-phase edges (β→0/1) correct.
 
 **`departure_H` and `departure_S` are SIS Eqs. 10.3-8a and 10.3-8b**, the book's own
 printed mixture forms — the pure Eqs. 6.4-29/6.4-30 with $a$, $b$ and $da/dT$ replaced by
-their one-fluid mixture values. The 5e solution to **Problem 10.3-4**, which asks the
-student to derive Eq. 10.3-8, says exactly that: *"the derivation of Eqs. 10.3-8 is
-identical to the derivation of eqns. 6.4-29 & 30."*
+their one-fluid mixture values; the derivation is the same as that of Eqs. 6.4-29 and 6.4-30.
 
 > **The reference is the ideal gas MIXTURE at the same $T$, $P$ and $\underline{x}$.**
 > The book writes $\underline{H}^{\mathrm{IGM}}$ and $\underline{S}^{\mathrm{IGM}}$ and
@@ -192,13 +190,12 @@ identical to the derivation of eqns. 6.4-29 & 30."*
 > a caller who adds it counts the entropy of mixing twice. The full mixture entropy is
 > $\sum_i x_i \underline{S}_i^{\mathrm{IG}}(T,P) - R\sum_i x_i \ln x_i +$ `departure_S`.
 
-**Validated in `code/ch10/validation/pr_mixture_departures_validation.ipynb`**, which is
-the audit trail and states its own limits. Seven checks, over 5 mixtures × 20 $(T,P)$
+**Validated by seven checks**, over 5 mixtures × 20 $(T,P)$
 states × 2 phase roots:
 
 | check | what it reaches | agreement |
 |---|---|---|
-| the printed equations, read off 5e pages 586–587 | **which** equation, and the reference state | term for term |
+| the printed equations, Eqs. 10.3-8 | **which** equation, and the reference state | term for term |
 | pure-fluid limit against `PengRobinson` | the one-fluid rules collapsing | **exact**, 0.0 |
 | $H^{\mathrm{dep}} - TS^{\mathrm{dep}} = RT\sum_i x_i \ln\bar{\phi}_i$, via `ln_phi` | $a_{\mathrm{mix}}$, $b_{\mathrm{mix}}$, $Z$ — anchored to Illustration 9.4-3 | 2.4e-15, 190/200 states |
 | $S^{\mathrm{dep}} = -(\partial G^{\mathrm{dep}}/\partial T)_{P,\underline{x}}$, numerically | `dadT_mix` | 4.9e-8 at $h = T/10^5$, converging as $O(h^2)$ |
@@ -208,21 +205,19 @@ states × 2 phase roots:
 
 > **Two cautions travel with every number these return.** First, **no published value
 > for a mixture departure exists to compare against** — Section 10.3 states Eqs. 10.3-8
-> and never evaluates them, Appendix C lists none for any chapter, and the 5e solution
-> manual computes none. Second, in $H^{\mathrm{dep}} - TS^{\mathrm{dep}}$ the two $da/dT$
+> and never evaluates them, and Appendix C lists none for any chapter. Second, in $H^{\mathrm{dep}} - TS^{\mathrm{dep}}$ the two $da/dT$
 > terms **cancel identically**, so the machine-precision agreement in row three says
 > nothing at all about the temperature derivative. Rows four and six exist for that
 > reason and are the only two that see it.
 
 **There is no `flash_PH` / `flash_PS` yet.** An adiabatic or isentropic flash is
-`departure_H` plus the isothermal `flash` plus a root-find on $T$; the validation
-notebook assembles one for a Joule-Thomson valve and it closes to 4.5e-13 J/mol. The
-wrapper is still on `ROADMAP.md`.
+`departure_H` plus the isothermal `flash` plus a root-find on $T$; assembled that way for a
+Joule-Thomson valve, the energy balance closes to 4.5e-13 J/mol.
 
 ### $k_{ij}$ from the book's own table
 
 `kij="table"` looks the pairs up in **Table 9.4-1** (`code/data/pr_kij.csv`, 127 pairs
-over 20 species, digitized 2026-08-12) instead of leaving them at zero:
+over 20 species) instead of leaving them at zero:
 
 ```python
 mix = PRMixture.from_database(["ethane", "n-butane"], kij="table")   # k12 = 0.010
@@ -248,7 +243,7 @@ hexane  = {1: 2, 2: 4}                           # 2 CH3 + 4 CH2
 u.gamma([ethanol, hexane], x=[0.3, 0.7], T=298.15)   # -> array of activity coefficients
 ```
 
-Subgroup numbers are in `code/data/unifac_subgroups.csv`, which since 2026-08-12 is a
+Subgroup numbers are in `code/data/unifac_subgroups.csv`, which is a
 digitization of the **book's own Table 9.5-2** — 92 subgroups over 46 main groups, with
 the example-assignment column. Rather than transcribing a subgroup number by hand, ask
 for it:
@@ -265,15 +260,15 @@ and a strong positive-deviation system (γ_EtOH^∞ ≈ 53 in hexane).
 
 - **`kind="modified"`** — the book's model (Dortmund parameters,
   `Ψ = exp[-(a/T + b + cT)]`, combinatorial with `r^0.75`).
-- **`kind="original"`** — **retired 2026-08-12.** The book teaches modified UNIFAC
-  only: Table 9.5-2 *is* the Dortmund set and Eq. 9.6-12a carries the `r^0.75`
-  modification. The `original` branch is fully implemented and carries its own
-  subgroup and interaction tables; select it with `UNIFAC("original")`.
+- **`kind="original"`** — the original UNIFAC of Fredenslund, Jones and Prausnitz,
+  with its own subgroup and interaction tables; select it with `UNIFAC("original")`.
+  The book teaches modified UNIFAC (Table 9.5-2 *is* the Dortmund set and Eq. 9.6-12a
+  carries the `r^0.75` modification), so `"modified"` is the default.
 
 **The book and this module do not compute the same Ψ.** Eq. 9.6-13b prints
 `Ψ = exp(-a/T)`, a single temperature-independent constant per pair, where modified
 UNIFAC uses `a + bT + cT²` — which the parameter file carries and this module evaluates.
-Where they differ, the module is right; see c09.md **T5**.
+Where they differ, the module is right.
 
 ## Activity coefficient models — `activity_models`
 
@@ -333,7 +328,7 @@ printed and converts to SI.
 
 ## Electrolyte solutions — `electrolytes`
 
-Added 2026-08-12. The three equations of SIS Sec. 9.10, behind one class, because the
+The three equations of SIS Sec. 9.10, behind one class, because the
 book presents the last two as *modifications of the first* rather than as rival models:
 
 ```python
@@ -380,7 +375,7 @@ discrepancy that does not reach the answer — δ comes out 0.137 either way —
 
 ## Combined EOS + $G^{ex}$: the Wong–Sandler mixing rule — `wong_sandler`
 
-Added 2026-08-12. SIS Sec. 9.9 — an activity coefficient model placed *inside* a cubic
+SIS Sec. 9.9 — an activity coefficient model placed *inside* a cubic
 equation of state, so one model covers a highly nonideal mixture in both phases and over
 a wide range of temperature and pressure.
 
@@ -456,7 +451,7 @@ generator draw both Chapter 10's low-pressure diagrams and Sec. 10.3's high-pres
 ones. It also holds the vapor-pressure correlations (`Antoine`, `ClausiusClapeyron`,
 `Wagner`, `Riedel`, `TabulatedPsat`, and `psat_from_database`).
 
-`lle`, added 2026-08-16, is SIS Secs. 11.2 and 11.3. The equilibrium condition loses its
+`lle` is SIS Secs. 11.2 and 11.3. The equilibrium condition loses its
 vapor pressure entirely — the pure-component fugacity cancels from both sides — and what
 is left is Eq. 11.2-2, $x_i^{\rm I}\gamma_i^{\rm I} = x_i^{\rm II}\gamma_i^{\rm II}$:
 
@@ -623,14 +618,13 @@ on the Dortmund cyclic groups in the legacy `.mat` extraction.
 > **`react_property.csv` stores the heat-capacity coefficients as Appendix A.II
 > *prints* them** — $b$, $c$, $d$ multiplied by $10^{2}$, $10^{5}$, $10^{9}$. Evaluating
 > the raw columns is wrong by three orders of magnitude and nothing warns you. Always go
-> through `reaction_cp`. Verified 2026-08-09: the scaled columns reproduce Illustration
+> through `reaction_cp`. Verified: the scaled columns reproduce Illustration
 > 8.5-2's own combined coefficients and all five of its printed heats of reaction exactly.
 
 ## Property charts — `charts`, `ph_chart`, `steam_chart`
 
-Added 2026-08-08. The machinery behind the book's property charts, promoted out of the
-chapter-3 notebooks so that a figure's notebook can go in the figure's own chapter
-(author, 2026-08-08) without copying ~1,000 lines three ways.
+The machinery behind the book's property charts, shared so that each figure's notebook can
+sit in the figure's own chapter without copying ~1,000 lines three ways.
 
 | module | what it holds | draws |
 |---|---|---|
@@ -651,7 +645,7 @@ ph_chart(ax, n2, H_lim=(0, 900), isotherms=range(80, 401, 20))
 
 **Two different sources, deliberately.** `ph_chart` computes from Peng–Robinson;
 `steam_chart` reads Appendix A.III. For water the book *tabulates* the properties, so a
-cubic would be a step backwards from data the reader already has — and for methane and
+cubic would be a step backward from data the reader already has — and for methane and
 nitrogen it tabulates nothing, which is why those come from the equation of state the
 reader is about to be taught.
 
@@ -660,7 +654,7 @@ It lands on exactly one family — the constant-volume curves in the compressed-
 region — which should not be read quantitatively there. The dome, isotherms and
 isentropes are unaffected.
 
-**A blend is drawn by the same `ph_chart` call** (added 2026-11-23). `BlendChartFluid`
+**A blend is drawn by the same `ph_chart` call.** `BlendChartFluid`
 supplies its own dome and families (`ph_chart` asks the fluid for them first), and
 `ph_chart(..., T_celsius=True)` labels the isotherms in degrees Celsius. Two things differ
 from a pure fluid, and both are commented in the module. The bubble- and dew-point drivers
@@ -669,7 +663,7 @@ envelope is **traced by continuation** (Michelsen 1980) through the mixture crit
 And the critical point is located by interpolating ln K through zero, **never by stepping
 onto it**: at ln K = 0 the trivial solution holds at every (T, P) and the Jacobian is
 singular. For R-448A, PR's saturated-liquid density is 4–8 % *low* (0–40 °C), not high.
-Validated against CoolProp 8.1's R-448A model in `code/ch5/validation/R448A_reference_check.ipynb`.
+Validated against CoolProp 8.1's R-448A model.
 
 **These modules are loaded lazily** (`thermo/__init__.py`, PEP 562), so
 `from thermo import PengRobinson` does not pull matplotlib. None of the three imports
@@ -685,7 +679,7 @@ rotation in both cases.
 
 ## Triangular composition diagrams — `ternary`
 
-Added 2026-08-16, for Figs. **11.2-7** through **11.2-11** — five figures nothing else
+Written for Figs. **11.2-7** through **11.2-11** — five figures nothing else
 in the book could draw. `charts` rules rectangular chart paper and `vle_chart` draws
 binary envelopes; a ternary diagram is neither. This module is **draftsmanship only**:
 the thermodynamics is in `lle` (`lle_flash`, `tie_line_split`, `mix_streams`) and
@@ -721,14 +715,12 @@ thing it measures. The first draft put the apex species on the left edge; the 5e
 Figs. 11.2-7 and 11.2-8 put it on the right, and the convention was taken from those
 two figures rather than invented.
 
-**`check_labels` is `check_print_art.py`'s blind spot, made reusable.** That gate
-reads color and font family and cannot see two labels sitting on top of each other —
-and a triangular diagram crowds three scales, three corner names and three edge symbols
+**`check_labels` fails a figure whose labels overlap.** A check on color and font
+family cannot see two labels sitting on top of each other, and a triangular diagram crowds three scales, three corner names and three edge symbols
 around one small perimeter. It caught `x_C = 0.25` running through the `0.2` tick at a
-0.4 px overlap, which looked deliberate at thumbnail size. Copy it into the other figure
-notebooks.
+0.4 px overlap, which looked deliberate at thumbnail size.
 
-**Not `mpltern`.** The author's practice files use it, and it is a good library. It
+**Not `mpltern`.** It is a good library, but it
 would be a new student-facing dependency in a `pyproject.toml` that is deliberately a
 short list of floors with no lock file, to keep resolving years from now — and the
 house rules (pure black ink, Computer Modern, nothing below 7 pt) are easier to obey
@@ -746,11 +738,10 @@ lever-rule path reproduces **Illustration 11.2-8**: feed 15 % A / 75 % MIK / 10 
 
 **This module is the replacement for CHEMEQ** and for "the chemical equilibrium constant
 calculation programs of Appendix B.I or B.II" — the Visual Basic executables the 5e shipped
-on its website. It was written from that source, not reverse-engineered from the printed
-output: `chemeq_source.zip` was unpacked and `frmChemEq.frm` read, and the two routines
-that carry the whole program (`Ka_T298` and `cmdCalKa_Trange_Click`) are the analytic van 't
-Hoff integration below. CHEMEQ's own 99-row species database was read too, and it is
-identical to `code/data/react_property.csv` — every row, every column.
+on its website. It was written from that program's source, not reverse-engineered from its
+printed output: the two routines that carry the whole program are the analytic van 't Hoff
+integration below, and CHEMEQ's 99-row species database is identical to
+`code/data/react_property.csv`, row for row.
 
 ```python
 from thermo import Reaction, equilibrium_extent
@@ -796,8 +787,7 @@ usually written as the sensible heat of the *feed* plus $\Delta_{rxn}H$ at the *
 temperature; the total-enthalpy form heats the *effluent* composition and takes
 $\Delta_{rxn}H$ at the *inlet*. Those are two paths between the same pair of states, so they
 must give the same extent — and checking it costs one call, whereas discovering later that a
-sign or a limit was wrong costs a chapter. It was this check that made it safe to report
-Illustration 14.3-2's adiabatic temperature as 701.2 K against two different printed values.
+sign or a limit was wrong costs a chapter.
 
 
 **`equilibrium_extent` never takes a bare initial guess.** The extent is bounded by
@@ -863,8 +853,7 @@ f.second_law(0.14, 0.569, 0.028)     # Eq. 15.7-19, as a Constraint
 
 *The balances are solved as a linear system, not substituted by hand.* Each illustration
 fixes a different pair of the six yield factors, and Sec. 15.7 walks the substitutions in a
-different order every time — which is where its printed slips are (Illustration 15.7-4's
-oxygen balance is set as `1 + 2 Y_W/S + Y_W/S`, with no oxygen term in it). `solve` assembles
+different order every time, which is where slips enter a hand calculation. `solve` assembles
 `A y = b` over whichever factors are open and **raises** on an over- or under-specified
 problem instead of returning one arbitrary solution of many.
 
@@ -875,17 +864,7 @@ different one of those, and a `True` would have thrown away all three.
 *Table 15.7-2 ships each compound's molecular formula, which the printed table does not
 carry.* That is what makes its ξ column self-checking: Eq. 15.7-9 regenerates all 53 values
 from the formulas alone, and all 53 agree. The printed table's two right-hand columns are
-derived and are regenerated rather than transcribed — the Table 14.6-1 contract, written
-after four of that table's cells turned out not to follow from their own data.
-
-**What it found.** Illustration 15.7-6 quotes ammonia's heat of combustion as 383.0 where
-Table 15.7-2 gives 348.1 and the arithmetic uses 348.1; Illustration 15.7-8 prints
-"6 × 14.5 = 81" where the heat load one line above is 13.5, and a second-law sum of 450.2
-where the ratio two clauses later uses the correct 450.5; Illustration 15.7-11's entropy
-balance multiplies the ethanol yield by 684.5, which is ethanol's Δ_cH where Δ_cG = 659.5 is
-needed and is what the printed answer used; Eq. 15.7-26b is missing the 112 kJ/C-mole that
-makes it an entropy; and Figure 15.7-3's vertical axis runs −200 to −700 kJ/C-mole where the
-equation beside it runs −443.6 to 0.
+derived and are regenerated rather than transcribed.
 
 ## Provenance
 

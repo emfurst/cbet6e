@@ -22,14 +22,12 @@ of state (there is no equation of state in this chapter):
 
 | Notebook | Role | Generates |
 |---|---|---|
-| `RK_partial_molar_volume_water_methanol_example.ipynb` | example, **production** | **Table 8.6-2** and **Figure 8.6-1** from Table 8.6-1 |
-| `RK_partial_molar_enthalpy_water_methanol_example.ipynb` | example, **production** | **Table 8.6-4** and **Figure 8.6-3** from Table 8.6-3 |
+| `RK_partial_molar_volume_water_methanol_example.ipynb` | example | **Table 8.6-2** and **Figure 8.6-1** from Table 8.6-1 |
+| `RK_partial_molar_enthalpy_water_methanol_example.ipynb` | example | **Table 8.6-4** and **Figure 8.6-3** from Table 8.6-3 |
 | `Hrxn_temperature_N2O4_example.ipynb` | example | **Illustration 8.5-2** and its ΔrxnH°–T curve (`c08uf002`) |
 
-All three are **unpaired** — no `_thermo` twin. The first two are *production* notebooks:
-they generate numbers the book prints, so there is one authoritative implementation rather
-than two that differ in the last digit (the ch6 rule, set by
-`PR_properties_table_O2_example.ipynb`). The third is unpaired for a different reason —
+All three are **unpaired** — no `_thermo` twin. The first two generate numbers the book
+prints, so there is one implementation rather than two that differ in the last digit. The third is unpaired for a different reason —
 its "method" is two integrals and a dictionary of stoichiometric coefficients, so a
 self-contained version and a package version would be the same notebook.
 
@@ -84,10 +82,3 @@ answer wrong by three orders of magnitude with no warning.
 
 `output/` holds the generated tables (`.csv` for downstream use, `.txt` formatted for
 reading); `pdf/` holds the figures. Both are written by the notebooks.
-
-## Validation
-
-The generated tables were compared with the fifth edition as printed. The result, in
-one line: **Table 8.6-2 reproduces to the last digit and
-the check finds a sign error in the printed table; Table 8.6-4 does not reproduce at any
-order, because it was drawn rather than computed.**

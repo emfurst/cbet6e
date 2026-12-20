@@ -26,7 +26,7 @@ are the encoding, not decoration.
 
 BLACK AND WHITE, AND THAT MEANS BLACK. Every line, marker and label this module draws is
 pure black. Not dark gray -- black. Gray survives a laser printer and dies in offset
-printing at small sizes, and the book is printed in black and white (author, 2026-08-13);
+printing at small sizes, and the book is printed in black and white;
 `charts.py` keeps a `GRAY` for the property charts' *grid rules*, which is a different
 job, and nothing here uses it.
 
@@ -147,7 +147,7 @@ def _outermost(ax, abscissa, start, *, toward, window=0.06):
     will be placed against), or `start` if nothing drawn goes past it. Every line
     and marker series already on the axes is considered, and that is deliberate: a
     chart helper knows the curves it drew itself and nothing about what the
-    notebook added afterwards.
+    notebook added afterward.
 
     `window` is a tolerance in the abscissa, so a scatter of measured points near
     the label's composition counts even though none sits exactly on it.
@@ -251,7 +251,7 @@ def _envelope(ax, x1, y1, v, *, unit, species, ylabel, liquid_side,
                 # But the bubble and dew curves are not necessarily all that is on
                 # the axes. Figure 10.2-8 adds a second model's curves and 26 data
                 # points, and a label placed against the envelope alone landed on top
-                # of them (author, 2026-08-15). So the outermost thing ALREADY DRAWN at
+                # of them. So the outermost thing ALREADY DRAWN at
                 # this abscissa is what the label has to clear, not just this envelope.
                 l_edge, v_edge = (hi, lo) if liquid_side == "upper" else (lo, hi)
                 v_bub = _outermost(ax, a, v_bub, toward=l_edge)
@@ -386,7 +386,7 @@ def _crossing(comp, ordinate, target):
 
     Deliberately NOT `np.interp`, which silently requires an increasing abscissa. On
     a T-x-y the temperature *falls* as the more volatile species is added, so the
-    ordinate runs backwards and `np.interp` returns nonsense rather than an error --
+    ordinate runs backward and `np.interp` returns nonsense rather than an error --
     which is exactly how this went unnoticed until a T-x-y drew no tie lines at all.
     Crossing detection has no such requirement and also survives the non-monotonic
     ordinate of an azeotropic system.
@@ -510,8 +510,7 @@ def total_reflux_steps(ax, x1, y1, x_start, x_target=None, *, direction="down",
     For a minimum-boiling azeotrope the azeotrope is the most volatile condition
     the mixture can reach, so the DISTILLATE is always driven toward the azeotropic
     composition and the BOTTOMS toward whichever pure component lies on the feed's
-    side of it. Getting that backwards is erratum E17 in the 5e; see
-    `revision_notes/pre-submission/chapters/c10.md`.
+    side of it. It is easy to get that backward.
     """
     if direction not in ("up", "down"):
         raise ValueError("direction must be 'up' (toward the condenser) or "

@@ -313,7 +313,7 @@ class Reaction:
         return f"{left} = {right}"
 
     def reversed(self):
-        """The same reaction written backwards -- and the same equilibrium state.
+        """The same reaction written backward -- and the same equilibrium state.
 
         Sec. 13.1's point that the choice of reactants and products is arbitrary. Use it
         to show that `Ka` is inverted while `equilibrium_extent` lands on the same
@@ -417,7 +417,7 @@ class Reaction:
             if v < 0:
                 hi = min(hi, N0 / -v)               # reactant runs out
             else:
-                lo = max(lo, -N0 / v)               # product runs out going backwards
+                lo = max(lo, -N0 / v)               # product runs out going backward
         if not np.isfinite(lo) or not np.isfinite(hi):
             raise ValueError("the initial state bounds the extent on one side only; "
                              "give a mole number for every species in the reaction, or "

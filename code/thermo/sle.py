@@ -125,7 +125,7 @@ def ln_x_gamma(T, T_m, dH_fus, dCp=0.0):
     T_m : normal melting (or triple-point) temperature of the solute, K.
     dH_fus : heat of fusion at T_m, J/mol.
     dCp : Cp(liquid) - Cp(solid), J/(mol K), taken independent of temperature.
-        *That subtraction order matters and is easy to get backwards.*
+        *That subtraction order matters and is easy to get backward.*
         Illustration 12.3-2 prints 48.6 for toluene, which is its Cp^L of 135.6 less
         its Cp^S of 87.0 -- liquid minus solid.
     """

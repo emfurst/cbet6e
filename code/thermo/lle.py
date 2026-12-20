@@ -65,7 +65,7 @@ liquid root taken in both phases, which is the change SIS p. 630 describes.
 The activity-coefficient functions take T and no P; the equation-of-state ones take
 both, because a cubic has no incompressible-liquid shortcut. `eos_vlle_binary` therefore
 solves all four unknowns at once rather than solving LLE first and taking a bubble point
-afterwards, as `vlle_binary` legitimately can.
+afterward, as `vlle_binary` legitimately can.
 
 ## Models whose parameters depend on temperature
 
@@ -794,7 +794,7 @@ def eos_vlle_binary(eos, T, P_guess=None, guess=None, tol=1e-10, min_gap=1e-4):
     DOS program or a Mathcad worksheet to do.
 
     **Not two two-phase calculations.** `vlle_binary` can solve the liquid-liquid
-    problem first and take a bubble point afterwards, because with activity
+    problem first and take a bubble point afterward, because with activity
     coefficients the liquid compositions do not depend on pressure. Here they do, so
     all four unknowns -- both liquid compositions, the vapor composition and the
     pressure -- are solved together:
@@ -822,7 +822,7 @@ def eos_vlle_binary(eos, T, P_guess=None, guess=None, tol=1e-10, min_gap=1e-4):
     given an LLE composition and a seed above the three-phase pressure it returns
     the liquid-liquid state as a bubble point. Its default seed is far below, so
     the ordinary path is unaffected, and that is why this function does not lean on
-    it. See `revision_notes/pre-submission/chapters/c11.md` Section 13.
+    it.
     """
     if P_guess is None:
         P_guess = max(float(c.vapor_pressure(T)) for c in eos.components)

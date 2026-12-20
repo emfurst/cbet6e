@@ -17,8 +17,7 @@ where it described the Visual Basic `PROPERTY` program that shipped this databas
 appears in the 6e Appendix B and is reproduced here so the attribution travels with the
 data files themselves.
 
-**The printed Appendix A.II is a DIFFERENT SET and is not drawn from this file.**
-Corrected 2026-09-16, having said the opposite. A.II tabulates $a$, $b\times10^{2}$,
+**The printed Appendix A.II is a different set and is not drawn from this file.** A.II tabulates $a$, $b\times10^{2}$,
 $c\times10^{5}$, $d\times10^{9}$ over 105 rows and credits *Hougen, Watson and Ragatz,
 Chemical Process Principles*, Part 1 (1954) in its own footnote; the `Cp` columns here
 are Reid-Prausnitz-Poling's, as `thermo/data.py` has always said. The two agree in
@@ -38,13 +37,10 @@ Pure-component constants. The `Cp*` columns are the **Reid-Prausnitz-Poling**
 ideal-gas heat-capacity coefficients, in SI and unscaled — *not* Appendix A.II's, which
 is a different set in a different form (see above).
 
-**Audited by `solution-manual/tools/dataaudit.py`**, which checks this file against the
-identities it must obey — `Molwt` against `Formula`, `Zc` against $P_cV_c/RT_c$,
-$P^{vap}(T_b)$ against 1 atm, $C_P^*(298)$ per atom, $T_{fp}<T_b<T_c$ — reports its own
-coverage per test, and declares the rows that fail for a correct reason. **Thirty-four
-cells were corrected on 2026-09-16** after that audit was first written; the defect
-classes were a dropped exponent, a misplaced decimal, a sign, and a letter O typed for a
-zero. Run it before trusting a number out of this file, and after changing one.
+**Audited** against the identities this file must obey — `Molwt` against `Formula`,
+`Zc` against $P_cV_c/RT_c$, $P^{vap}(T_b)$ against 1 atm, $C_P^*(298)$ per atom,
+$T_{fp}<T_b<T_c$. **Thirty-four cells were corrected** as a result; the defect classes
+were a dropped exponent, a misplaced decimal, a sign, and a letter O typed for a zero.
 
 | Column | Meaning | Units |
 |---|---|---|
@@ -91,7 +87,7 @@ Appendix A.IV (standard formation properties at 25 °C, 1 bar) joined to Appendi
 > `REACT_CP_SCALE`; `formation_enthalpy` and `formation_gibbs` likewise return **J/mol**,
 > not the CSV's kJ/mol.
 >
-> Verified against the book's own arithmetic (2026-08-09): Illustration 8.5-2 prints the
+> Verified against the book's own arithmetic: Illustration 8.5-2 prints the
 > combined coefficients for $2\,\mathrm{NO_2} - \mathrm{N_2O_4}$ as $12.804$,
 > $-7.239\times10^{-2}$, $4.301\times10^{-5}$, $1.5732\times10^{-8}$, and the scaled
 > columns reproduce all four exactly — and then the printed heats of reaction at 200, 300,
@@ -122,7 +118,7 @@ level of their printed rounding — which is the only audit available for a hand
 
 The `code/ch8/` notebooks run both checks in their opening cells. Note that neither of the
 book's *derived* tables (8.6-2, 8.6-4) is stored here — they are **generated** by those
-notebooks, per the production-notebook rule.
+notebooks.
 
 *Source:* Table 8.6-1 from the 5e Sec. 8.6; Table 8.6-3 from *International Critical
 Tables*, Vol. 5, McGraw-Hill, New York, 1929, p. 159, as reprinted there.
@@ -142,7 +138,7 @@ it could not find alongside the matrix, and `PRMixture.from_database(..., kij="t
 *Verified* against the book's own three worked values — $k$ = 0.010 for ethane/*n*-butane
 (Illustration 9.4-3), 0.09 for methane/carbon dioxide (Illustration 9.4-4), 0.018 for
 *n*-pentane/benzene (Illustration 9.4-5) — plus two structural checks: every entry lands
-in the upper triangle, and the parser places exactly as many numbers as each printed row
+in the upper triangle, and the transcription places exactly as many numbers as each printed row
 contains. With these values `PRMixture` reproduces Illustration 9.4-3's fugacity table.
 
 *Source:* Table 9.4-1, from H. Knapp, R. Döring, L. Oellrich, U. Plöcker and
@@ -160,12 +156,11 @@ DECHEMA Chemistry Data Series Vol. VI, Frankfurt/Main (1982), and other sources.
   1220 nonzero pairs over 56 main groups.
 - `unifac_interactions_original.csv` — original UNIFAC main-group interactions:
   `main_i, main_j, a_ij` ($\Psi=\exp(-a/T)$), 838 nonzero pairs over 44 main groups.
-  **In use**: `UNIFAC("original")` reads it. Superseded the 2026-08-12 "retained but
-  unused" note (c09.md **D1**), which was written when the `original` branch raised.
+  `UNIFAC("original")` reads it.
 
 **One asymmetry, and it is deliberate.** *R* and *Q* and the group inventory come from
 the book; the **subgroup and main-group numbers do not**, because the chapter prints no
-number column anywhere (which is why four references in Illustration 9.6-2 dangle). The
+number column anywhere. The
 numbers come from the legacy MATLAB `UNIFAC_data.mat` extraction, and they have to,
 because `unifac_interactions_modified.csv` is keyed on the main-group number — the two
 files must agree or every $\Psi_{mn}$ is wrong.
@@ -186,11 +181,8 @@ $r$ = 5.0600 and $q$ = 6.3675. `thermo.data.unifac_groups(name)` derives group
 assignments from the table's own *Example Assignments* column, so a notebook never
 hand-transcribes a subgroup number.
 
-> **That is true of the 6e, and the reason it has to be said is the 5e.** The **5e's**
-> version of the same illustration printed 3.1878 / 2.4000 and 5.8463 / 5.0080 — **original**
-> UNIFAC sums — while citing Table 9.5-2, which by then held the Dortmund set. The 6e
-> recomputed it. Those 5e values are not a defect to fix; they are the **source** of
-> `unifac_subgroups_original.csv` below.
+> The **original**-UNIFAC sums for the same two molecules are 3.1878 / 2.4000 and
+> 5.8463 / 5.0080; `unifac_subgroups_original.csv` below reproduces them.
 
 ## `unifac_subgroups_original.csv` — 85 subgroups over 44 main groups
 
@@ -198,21 +190,17 @@ The **original**-UNIFAC *R*/*Q* set, digitized from **Table 7.5-2 of the 2nd edi
 book** (*Chemical and Engineering Thermodynamics*, pp. 333–334) — the parameter set the book
 itself published when it taught original UNIFAC.
 
-Read from a **600-dpi render, not from `pdftotext`**: the OCR mangles the numerals
-(`1..4457`, `).6908`, `.9031`).
-
 **Why this file could not simply be extracted like the others.** The original *R*/*Q* did not
 survive in the 5e's materials: the Visual Basic package (`UNNRQnew.asc`) and the MATLAB
 `UNIFAC_data.mat` both carry the Dortmund values, and the Mathcad worksheets carry none. Only
 the original *interaction* matrix survived, as `Unfa44` in the `.mat`, which is where
-`unifac_interactions_original.csv` comes from. Until 2026-08-17 this file held **six** rows,
-recovered from the 5e's Illustration 9.5-2 — which had worked its whole calculation on
-original-UNIFAC values while citing Table 9.5-2. **Those six now serve as an independent check
-on the 2e transcription, and all six agree to the last digit.**
+`unifac_interactions_original.csv` comes from. Six rows recovered independently, from the 5e's
+Illustration 9.5-2, which worked its calculation on original-UNIFAC values, **agree with the
+2e transcription to the last digit.**
 
 ### What arbitrates the transcription
 
-Four checks, chosen because they fail differently. All are in the build script.
+Four checks, chosen because they fail differently.
 
 | check | what it catches |
 |---|---|
@@ -224,7 +212,7 @@ Four checks, chosen because they fail differently. All are in the build script.
 **The increment law fails on the chlorinated series, and that is the source's doing.** The 2e
 prints CH₂Cl 1.4654, CHCl 1.2380, CCl 1.0060 — steps of 0.2274 then **0.2320** — and CH₂Cl₂
 2.2564, CHCl₂ 2.0606, CCl₂ 1.8016 — **0.1958** then **0.2590**. Both were re-read off the
-600-dpi render and are as printed. Recorded rather than dropped without comment, because the next
+printed page and are as printed. Recorded rather than dropped without comment, because the next
 reader will notice them too.
 
 **One printed example was moved.** The 2e prints *"Chloroform"* against **CCl₄**, one row
@@ -254,14 +242,9 @@ same collision, seen from the other side (see the digitization audit above).
 **So call `unifac_groups(name, kind)`**, which reads the matching table, instead of reusing a
 group dict across kinds. `UNIFAC(kind=...)` pairs *R*/*Q* with $a_{mn}$ for the same reason.
 
-### DECIDED 2026-08-17 — the original model is a supported option, not a one-off
+### Both models are supported
 
-**AUTHOR:** *"We made the decision to use new Dortmund UNIFAC versus old UNIFAC, but have built
-the code now such that it can use both. That's a similar approach to packages like Aspen, and
-we should just make it available. Our default will still be Dortmund UNIFAC, but the option to
-try the other will be there."*
-
-So `kind` is a first-class choice, exactly as Aspen Plus offers `UNIFAC` against `UNIF-DMD`,
+`kind` is a first-class choice, exactly as Aspen Plus offers `UNIFAC` against `UNIF-DMD`,
 with Dortmund the default everywhere in the book. With this table in place the option is real
 across the whole group inventory — water, alcohols, ketones and the rest — and not just for the
 hydrocarbons and aldehydes Figure 10.2-8 needed.
@@ -272,7 +255,7 @@ hydrocarbons and aldehydes Figure 10.2-8 needed.
 
 ## `steam_*.csv` — Appendix A.III, the thermodynamic properties of water and steam
 
-A digitization of the book's **own Appendix A.III**, extracted from the page proofs. Figure 3.3-1(a) (the Mollier diagram) and 3.3-1(b) (the
+A digitization of the book's **own Appendix A.III**. Figure 3.3-1(a) (the Mollier diagram) and 3.3-1(b) (the
 $T$–$S$ diagram) are drawn from these files, which is why the charts and the appendix a
 student reads them against cannot disagree.
 
@@ -295,10 +278,8 @@ printing precision, the saturation rows satisfy $\Delta\hat X = \hat X^{\rm V} -
 \hat X^{\rm L}$, and ten values typed by hand off the printed page reproduce to every
 printed digit.
 
-**Five cells are corrected.** The 5e appendix carries five typeset errors, each
-established two independent ways before being changed. They are applied by the parser as
-it writes these files, so the CSVs remain exactly what the parser produces and a re-run cannot silently
-revert them.
+**Five cells are corrected.** The fifth edition's appendix carries five typeset errors,
+each established two independent ways before being changed.
 
 | table | row | column | printed | corrected |
 |---|---|---|---|---|
@@ -308,31 +289,21 @@ revert them.
 | compressed liquid | 50 MPa, 240 °C | $\hat V$ | 0.001 107 2 | **0.001 170 2** |
 | compressed liquid | 50 MPa, 60 °C | $\hat S$ | 0.8502 | **0.8052** |
 
-These same five corrections go into the printed 6e Appendix A.III. Until they do,
-the CSVs and the printed page disagree in these five cells and nowhere else.
-
-**EMF:** These five corrections made on 2026-08-09 11:41
-
 **A.III is not IAPWS.** The appendix is an older generation of steam tables and
 differs from current IAPWS-95/IF97 values in the last digit or two. That is deliberate —
 consistency with the printed table — but nothing built from these files may be labeled
 IAPWS.
 
 > **Credit.** Appendix A.III is reproduced in the book *"From G. J. Van Wylen and R. E.
-> Sontag, Fundamentals of Classical Thermodynamics, S.I. Version, 2nd ed., John Wiley &
+> Sonntag, Fundamentals of Classical Thermodynamics, S.I. Version, 2nd ed., John Wiley &
 > Sons, New York (1978). Used with permission."* Keep this credit with the CSVs in any
 > copy or redistribution — the license note above applies to them as it does to
 > `pure_property.csv`.
->
-> **Permission to publish the digitized table itself is not yet confirmed.** Reusing
-> the appendix in the book is a cleared grant; publishing it as a machine-readable CSV in
-> a public repository is a different act. Wiley published both books, so this is likely
-> straightforward — but confirm before the public release.
 
 ## Provenance
 `pure_property.csv` / `react_property.csv` extracted from `pure_prop.mdb` (618 rows) and
 `React.mdb` (99 rows) — the shared property database embedded in the 5e Visual Basic
 Property / Peng-Robinson / ChemEq programs. `unifac_*.csv` extracted from the 5e MATLAB
-`UNIFAC_data.mat`. `steam_*.csv` extracted from the 5e page proofs of Appendix A.III. `mixing_*.csv` transcribed from the 5e Tables 8.6-1 and
+`UNIFAC_data.mat`. `steam_*.csv` digitized from Appendix A.III. `mixing_*.csv` transcribed from the 5e Tables 8.6-1 and
 8.6-3 and verified against each table's own identity. See Appendix B of the book for the
 modernization decisions.

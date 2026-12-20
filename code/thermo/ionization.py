@@ -67,8 +67,7 @@ paragraph makes dimensionless. Filed as an erratum; the code uses the correct po
 Three printed results in Secs. 13.5-13.6 do not agree with the figure they are attached
 to, and one printed equation does not agree with the equation two lines above it. Rather
 than silently correct them, the routines that touch them take a `convention` (or
-`printed=`) argument so that a notebook can draw both curves and let them disagree
-[[paired-notebooks-contrast]]. The three are:
+`printed=`) argument so that a notebook can draw both curves and let them disagree. The three are:
 
 * `fraction_deprotonated` -- Sec. 13.5's F(pH, I) for benzoyl tyrosine, Fig. 13.5-1.
   The general form and the worked BT form are printed with **different** signs on pH,
@@ -314,7 +313,7 @@ class WeakAcid:
         protons) and cannot be above complete dissociation (M_HA,o + sqrt(Kw)). The
         left-hand side is monotone increasing across it, so the root is unique --
         which matters, because the cubic has two other roots that converge perfectly
-        well and are negative [[spurious-root-is-the-default]].
+        well and are negative.
         """
         K, Kw = self.K, self.Kw
         def f(x):
@@ -841,7 +840,7 @@ def _amino_acid_titration_exact(X, amino, V0, M0, M_base, Kw):
         C_B + [H+] - C_T (f_GH + 2 f_G-) - Kw/[H+] = 0.
 
     The left side is strictly decreasing in pH -- every term is -- so the root is
-    unique and bisection cannot land on a spurious one [[spurious-root-is-the-default]].
+    unique and bisection cannot land on a spurious one.
     """
     X = np.atleast_1d(np.asarray(X, dtype=float))
     K1, K2 = 10.0 ** (-amino.pK1), 10.0 ** (-amino.pK2)
@@ -918,7 +917,7 @@ def amino_acid_titration(X, amino, V0=25.0, M0=0.1, M_base=0.1, Kw=1.0e-14,
     PLOTTED. The two-regime form above is not merely singular AT the equivalence
     points, it is wrong in a neighborhood of them, and the error has the wrong sign:
     driving M_H+ to zero sends the pH up, so the curve rises to 13.0 at X = 49.99 mL,
-    breaks, and restarts at 9.1 -- a titration curve that runs backwards as base is
+    breaks, and restarts at 9.1 -- a titration curve that runs backward as base is
     added. `water=True` passes smoothly through pH 5.99 at the first equivalence point
     (the isoelectric point, 5.97) and 11.05 at the second.
 

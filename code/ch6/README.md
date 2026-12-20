@@ -15,7 +15,7 @@ A `_thermo` suffix marks the **package version** of a notebook (see below).
 | Notebook | Role | Uses |
 |---|---|---|
 | `PR_eos_reference.ipynb` | reference | inline — builds the generalized PR EOS and its compressibility roots from scratch. This is the method the `thermo` package was refactored from. |
-| `vdW_isotherms_example.ipynb` | example | inline — recreates **Figure 6.6-1**: isotherms of the van der Waals EOS in the *reduced* $P$–$\underline V$ plane, above and below the critical isotherm. Split out of `ch7/van_der_waals_EOS.ipynb` (2026-07-28) so the figure's QR code lands on a chapter-6 file; that notebook keeps Figures 7.3-1 to 7.3-4. The reduced-EOS routines `rvdw_P`/`rvdw_V` are shared **by copy** between the two — change one, change the other. |
+| `vdW_isotherms_example.ipynb` | example | inline — recreates **Figure 6.6-1**: isotherms of the van der Waals EOS in the *reduced* $P$–$\underline V$ plane, above and below the critical isotherm. Its companion, `ch7/van_der_waals_EOS.ipynb`, draws Figures 7.3-1 to 7.3-4 with the same reduced-EOS routines `rvdw_P`/`rvdw_V`. |
 | `PR_isotherms_N2_example.ipynb` | example | inline — nitrogen isotherms in the $P$–$\underline V$ plane |
 | `PR_isotherms_O2_example.ipynb` | example | inline — recreates **Figure 6.4-3** (Illustration 6.4-1): oxygen isotherms on log–log $P$–$\underline V$ axes with the vapor–liquid saturation envelope and sub-critical tie lines (equal-fugacity), the same construction as the vdW Figure 7.3-4 notebook |
 | `PR_enthalpy_O2_example.ipynb` | example | inline — recreates **Figure 6.4-4** (Illustration 6.4-1): oxygen isotherms in the $P$–$\underline H$ plane; enthalpy = ideal-gas $C_P$ integral + PR enthalpy departure (Eq. 6.4-29), ref. ideal gas 25 °C/1 bar |
@@ -33,7 +33,7 @@ Each **example** and **homework** above has a `_thermo` twin that does the *same
 calculation but imports the shared package instead of re-deriving the EOS:
 
 ```python
-import sys; sys.path.append("..")
+import sys; sys.path.insert(0, "..")
 from thermo import PengRobinson
 pr = PengRobinson.from_database("methane")   # Tc, Pc, omega, Cp from code/data/pure_property.csv
 ```
@@ -52,7 +52,7 @@ The **self-contained** version shows the method (the cubic, the departure-functi
 formulas coded by hand); the **twin** shows the reuse — the book's "two ways to work."
 Four notebooks have no twin. The reference notebook *is* the from-scratch method.
 `PR_properties_table_O2_example.ipynb` and `PR_discharge_N2_example.ipynb` are
-**production** notebooks — they generate numbers the book prints (Table 6.4-4; and
+notebooks that generate numbers the book prints (Table 6.4-4; and
 Illustration 6.7-1's results, which also fill a row of Table 6.5-1 and of the Summary
 table in Illustration 6.5-1) — so each needs one authoritative implementation rather
 than two that differ in the last digit. `Helmholtz_fundamental_eos_O2_example.ipynb` has no
@@ -68,18 +68,18 @@ it would put the two halves of one argument in two files.
 > gives $P_2 = 41.46$ vs $41.45$ bar), but regenerate homework answer keys from the
 > twin if that is the version you assign.
 >
-> **The oxygen pair is fixed (2026-08-04).** `pure_property.csv` carries
+> **The oxygen twins use Table 6.6-1's constants.** `pure_property.csv` carries
 > $\omega = 0.025$ and $P_c = 50.4$ bar, against Table 6.6-1's $\omega = 0.021$
 > ($\kappa = 0.4069$, the value Illustration 6.4-1 prints) and $P_c = 5.046$ MPa —
-> a different parameter set, not a rounding, so `from_database("oxygen")` silently
-> worked on a different basis from the illustration. `thermo.data` now carries
+> a different parameter set, not a rounding, so `from_database("oxygen")` would work
+> on a different basis from the illustration. `thermo.data` carries
 > **`TABLE_6_6_1`** beside `APPENDIX_A2_CP`, and the Figs. 6.4-3/-4/-5 twins build
 >
 > ```python
 > pr = PengRobinson(**TABLE_6_6_1["oxygen"], cp=APPENDIX_A2_CP_CRYO["oxygen"])
 > ```
 >
-> so each twin now matches its self-contained partner exactly. Any new notebook that
+> so each twin matches its self-contained partner exactly. Any new notebook that
 > reproduces printed numbers should do the same — as `PR_discharge_N2_example.ipynb`
 > does with `TABLE_6_6_1["nitrogen"]`.
 
@@ -99,7 +99,7 @@ mpl.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm",
 `usetex` is switched on only when a LaTeX binary is present, so the notebooks still run
 in Colab, which has no TeX; the fallback keeps a serif face with CM math.
 
-**The fallback needs matplotlib ≥ 3.11** (2026-08-09). Without TeX, math is rendered by
+**The fallback needs matplotlib ≥ 3.11.** Without TeX, math is rendered by
 matplotlib's own `mathtext` engine, which implements a *subset* of LaTeX — and that
 subset only gained `\underline` in 3.11.0. Colab still ships 3.10, where every
 `$\underline{V}$` label raised
@@ -138,11 +138,6 @@ so the guard stays a true no-op everywhere else. And the whole thing self-retire
 Colab's image moves to 3.11 the check stops firing, nothing installs, and no restart is
 ever asked for again.
 
-The alternative — rewriting all 37 label sites to emit `V̲` (combining low line U+0332)
-under mathtext and `\underline{V}` under LaTeX — was considered and rejected 2026-08-10:
-it needs no restart, but it puts a second notation spelling in the source permanently to
-work around a gap that Colab will close on its own.
-
 Also note `\underline` needs its braces. Real LaTeX accepts `\underline V`, but
 mathtext declares a required group and rejects it — write `$\underline{V}$` always.
 
@@ -152,16 +147,7 @@ so:
 - write degree signs as `$^\circ$C`, never a literal `°` — a bare `°` aborts the LaTeX run;
 - write molar quantities as `$\underline{V}$`, not with the combining low line `V̲`;
 - `style="italic"` is ignored — set italic symbols in math mode instead;
-- bare `%`, `_`, `#`, `&` in any label will break the build.
-
-Applied to the Fig. 6.4-3/-4/-5 notebooks and their `_thermo` twins, plus
-`vdW_isotherms_example.ipynb` (Fig. 6.6-1). Verify with:
-
-```python
-import pymupdf; sorted({x[3] for p in pymupdf.open("pdf/Fig_6.4-3.pdf") for x in p.get_fonts()})
-```
-
-which should return `CM*` names only.
+- a bare `%`, `_`, `#` or `&` in any label stops the LaTeX run.
 
 ## Other folders
 

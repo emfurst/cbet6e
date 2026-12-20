@@ -10,7 +10,7 @@ WHY IT IS HERE. Figures 3.3-1(a), 3.3-1(b), 3.3-2 and 3.3-3 are chapter-3 figure
 but three more charts are *those charts with a process path drawn on them* and
 belong to other chapters: Figure 5.1-3 (the LNG liquefaction path), `c05uf001`
 (the Rankine cycle) and `c06uf002` (the cylinder-discharge window). A figure's
-notebook belongs to the figure's own chapter (author, 2026-08-08), so the machinery
+notebook belongs to the figure's own chapter, so the machinery
 they share cannot sit in any one of them. Copied instead, it would be ~1,000
 lines duplicated three ways, and the moment a parent chart is redrawn the copies
 diverge silently -- which is the failure the recompute exists to prevent.
@@ -54,7 +54,7 @@ LW = {
     # The Mollier minor isotherms are the EXCEPTION to the paragraph above, and the
     # reason is that they stopped being gray. Drawn in GRAY_MINOR they had to be heavier
     # than the grid to be told from it, and 0.55 pt was still not enough: on the printed
-    # chart they read as grid lines marking enthalpy (author, 2026-09-15). In black they
+    # chart they read as grid lines marking enthalpy. In black they
     # separate on INK, which is what the minor isobars have always done -- so the weight
     # can drop to the 0.3 a minor tier takes everywhere else in this table, and the
     # family reads as fine lines rather than as a tone.
@@ -80,8 +80,7 @@ def use_book_style():
     as text in the PDF rather than outlining it, which is what lets production
     re-set a label without regenerating the art.
 
-    Call it once, before drawing. Every figure staged in
-    `deliverables/figures/print-bw/` is set this way -- it is checked, and a figure
+    Call it once, before drawing. Every printed figure is set this way; a figure
     that comes out in DejaVu Sans has not called this.
     """
     import matplotlib as mpl
@@ -141,7 +140,7 @@ def angle_at(ax, x, y, i):
     """Local slope of a polyline at index `i`, in *display* degrees.
 
     Normalized to [-90, 90], so a curve stored right-to-left -- the saturation line
-    is tabulated upward in temperature and so runs backwards in entropy -- does not
+    is tabulated upward in temperature and so runs backward in entropy -- does not
     come out with its label upside down. Display degrees, not data degrees: the
     label has to lie along the curve *as drawn*, which on a log axis or a
     non-square frame is not the same thing.
